@@ -76,8 +76,9 @@ La clave publishable se envía como `apikey`; el access token se envía como `Au
 
 ## Despliegue en Vercel
 
-Importa el repositorio cuyo directorio raíz contiene `package.json` y `vercel.json`. Para este proyecto, la raíz es la carpeta `trabajo` (o `.` si se importa como raíz del repositorio independiente de Cinéfilo). Configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` en Project Settings → Environment Variables para los entornos necesarios. Usa `npm run build` como comando de compilación y `dist` como carpeta de salida. `vercel.json` reescribe las rutas de React Router al documento inicial para permitir abrirlas directamente y recargarlas.
+Importa el repositorio cuyo directorio raíz contiene `package.json` y `vercel.json`. Para este proyecto, la raíz es la carpeta `cinefilo` (o `.` si se importa como raíz del repositorio independiente de Cinéfilo). Configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` en Project Settings → Environment Variables para los entornos necesarios. Usa `npm run build` como comando de compilación y `dist` como carpeta de salida. `vercel.json` reescribe las rutas de React Router al documento inicial para permitir abrirlas directamente y recargarlas.
 
 ## Comprobación
 
 `npm ci` instala las dependencias desde `package-lock.json`; `npm run build` comprueba TypeScript y genera los archivos estáticos. Las pruebas de login, persistencia, CRUD y RLS contra Supabase requieren las cuentas de ambos roles y el SQL aplicado. No se alteran películas reales para probar operaciones de escritura.
+
