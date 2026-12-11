@@ -1,5 +1,15 @@
 import { useState } from "react";
+import posterPlaceholder from "../assets/poster-placeholder.svg";
+import avatarFuegoYCeniza from "../assets/posters/avatar-fuego-y-ceniza.jpeg";
+import posterCoco from "../assets/posters/coco.jpeg";
+import posterShrek from "../assets/posters/shrek.jpeg";
 import type { PeliculaConGenero } from "../types/movie";
+
+const postersLocales: Record<string, string> = {
+  "/posters/avatar-fuego-y-ceniza.jpeg": avatarFuegoYCeniza,
+  "/posters/coco.jpeg": posterCoco,
+  "/posters/shrek.jpeg": posterShrek,
+};
 
 interface MovieCardProps {
   pelicula: PeliculaConGenero;
@@ -15,18 +25,21 @@ export default function MovieCard({
   alEliminar,
 }: MovieCardProps) {
   const [posterFallido, setPosterFallido] = useState<string | null>(null);
+  const urlPoster = pelicula.poster_url
+    ? (postersLocales[pelicula.poster_url] ?? pelicula.poster_url)
+    : null;
   const mostrarPoster =
-    Boolean(pelicula.poster_url) && posterFallido !== pelicula.poster_url;
+    Boolean(urlPoster) && posterFallido !== urlPoster;
 
   return (
     <article className="movie-card">
       <div className="movie-poster">
         {mostrarPoster ? (
           <img
-            src={pelicula.poster_url ?? undefined}
+            src={urlPoster ?? undefined}
             alt={`Póster de la película ${pelicula.titulo}`}
             loading="lazy"
-            onError={() => setPosterFallido(pelicula.poster_url)}
+            onError={() => setPosterFallido(urlPoster)}
           />
         ) : (
           <div
@@ -34,6 +47,7 @@ export default function MovieCard({
             role="img"
             aria-label={`No hay póster disponible para ${pelicula.titulo}`}
           >
+            <img className="poster-placeholder-art" src={posterPlaceholder} alt="" />
             <span aria-hidden="true">▶</span>
             <small>Sin póster</small>
           </div>

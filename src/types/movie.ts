@@ -34,7 +34,7 @@ export interface Genero {
 }
 
 export interface Pelicula {
-  id: string;
+  id: number;
   titulo: string;
   anio: number;
   valoracion: number;
@@ -48,7 +48,7 @@ export interface PeliculaConGenero extends Pelicula {
 }
 
 export interface PeliculaFormulario {
-  id?: string;
+  id?: number;
   titulo: string;
   anio: number;
   valoracion: number;

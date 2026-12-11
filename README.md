@@ -46,6 +46,8 @@ La aplicación conserva las tablas y registros existentes. El esquema esperado e
 - `generos`: `id` entero y `nombre` texto.
 - `peliculas`: `id` entero autoincremental, `titulo`, `anio`, `valoracion`, `genero_id` entero nullable, `sinopsis` y `poster_url` nullable. `genero_id` referencia `generos.id`.
 
+Los pósteres locales están en `src/assets/posters` y se importan desde `MovieCard`. La API conserva las rutas `/posters/shrek.jpeg`, `/posters/avatar-fuego-y-ceniza.jpeg` y `/posters/coco.jpeg`; el componente las resuelve a los archivos empaquetados por Vite. Los pósteres remotos HTTP/HTTPS continúan cargándose desde su URL.
+
 En Supabase → SQL Editor, aplica [`supabase/policies.sql`](supabase/policies.sql). El script no elimina ni modifica filas; activa RLS y configura permisos de lectura para ambos roles, y escritura de películas solo para `admin`.
 
 La migración [`supabase/migrations/20261211020000_peliculas_id_entero.sql`](supabase/migrations/20261211020000_peliculas_id_entero.sql) convierte el ID UUID anterior de `peliculas` a un entero autoincremental y conserva las filas. Ya está aplicada en el proyecto Supabase conectado; no la ejecutes de nuevo allí.

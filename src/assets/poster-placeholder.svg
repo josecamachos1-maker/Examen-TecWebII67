@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Ilustración de una claqueta de cine</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211f20"/>
+      <stop offset="1" stop-color="#a93822"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <circle cx="400" cy="300" r="174" fill="#f4c65e" opacity=".16"/>
+  <rect x="245" y="185" width="310" height="235" rx="18" fill="#fffefa"/>
+  <path d="M245 216h310v48H245z" fill="#c84a2f"/>
+  <path d="m270 216 31 48m44-48 31 48m44-48 31 48m44-48 31 48" stroke="#fffefa" stroke-width="15" opacity=".9"/>
+  <path d="M291 303h218M291 337h152" stroke="#d8d0c6" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="400" cy="386" r="31" fill="#c84a2f"/>
+  <path d="m393 370 24 16-24 16z" fill="#fffefa"/>
+</svg>

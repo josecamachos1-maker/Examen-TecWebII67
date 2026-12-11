@@ -14,6 +14,7 @@
   --line: #e6e0d8;
   --accent: #c84a2f;
   --accent-dark: #a93822;
+  --accent-text: #a93822;
   --accent-soft: #f7e4dc;
   --gold: #f4c65e;
   --night: #211f20;
@@ -207,7 +208,7 @@ a {
 .eyebrow,
 .section-label {
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 1.7px;
@@ -402,7 +403,7 @@ a {
 .genres-section {
   padding-block: 80px;
   color: white;
-  background: var(--accent);
+  background: var(--accent-dark);
 }
 
 .genres-content {
@@ -674,6 +675,29 @@ a {
   gap: 9px;
   color: #746a5d;
   background: linear-gradient(145deg, #e9e1d5, #d8cbb9);
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-placeholder-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.poster-placeholder > span,
+.poster-placeholder > small {
+  position: relative;
+  z-index: 1;
+}
+
+.poster-placeholder > small {
+  padding: 4px 8px;
+  color: var(--ink);
+  background: #fffefaE8;
+  border-radius: 3px;
 }
 
 .poster-placeholder span {
@@ -793,6 +817,48 @@ a {
   background: #e7f2e9;
 }
 
+.feedback-modal {
+  width: min(calc(100% - 32px), 460px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px #09080740;
+}
+
+.feedback-modal::backdrop {
+  background: #201d1acc;
+}
+
+.feedback-modal-content {
+  padding: 28px;
+}
+
+.feedback-modal-label {
+  margin: 0 0 8px;
+  color: #24573d;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.feedback-modal-label.is-error {
+  color: #87281f;
+}
+
+.feedback-modal h2 {
+  margin: 0 0 10px;
+  font: 700 1.35rem Manrope, sans-serif;
+}
+
+.feedback-modal-content > p:not(.feedback-modal-label) {
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 .notice {
   color: #594318;
   background: #fbf0d3;
@@ -801,14 +867,18 @@ a {
 .login-page {
   min-height: calc(100vh - 155px);
   padding: 55px 24px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background:
     radial-gradient(circle at 70% 20%, #f2dfc8, transparent 30%), var(--paper);
 }
 
 .login-card {
-  width: min(100%, 470px);
+  width: 100%;
+  max-width: 470px;
+  min-width: 0;
   padding: 36px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -818,7 +888,7 @@ a {
 
 .login-card h1 {
   margin: 9px 0;
-  font-size: 2.2rem;
+  font-size: clamp(1.65rem, 8vw, 2.2rem);
   letter-spacing: -1.6px;
 }
 

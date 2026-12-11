@@ -76,7 +76,7 @@ export async function actualizarPelicula(
   });
 }
 
-export async function eliminarPelicula(id: string): Promise<void> {
+export async function eliminarPelicula(id: number): Promise<void> {
   await supabaseDataApi.delete("/rest/v1/peliculas", {
     params: { id: `eq.${id}` },
   });

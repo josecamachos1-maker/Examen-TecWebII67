@@ -75,15 +75,18 @@ function validarValores(
   }
   if (!valores.sinopsis.trim()) errores.sinopsis = "Escribe una sinopsis.";
 
-  if (valores.poster_url.trim()) {
+  const poster = valores.poster_url.trim();
+  if (poster && !poster.startsWith("/posters/")) {
     try {
-      const url = new URL(valores.poster_url.trim());
+      const url = new URL(poster);
       if (url.protocol !== "https:" && url.protocol !== "http:") {
-        errores.poster_url = "La URL debe empezar con http:// o https://.";
+        errores.poster_url = "Usa una ruta /posters/ o una URL HTTP/HTTPS.";
       }
     } catch {
-      errores.poster_url = "Escribe una URL válida para el póster.";
+      errores.poster_url = "Usa una ruta /posters/ o una URL HTTP/HTTPS válida.";
     }
+  } else if (poster.includes("..") || poster.includes("\\")) {
+    errores.poster_url = "La ruta local del póster no es válida.";
   }
 
   return errores;
@@ -256,7 +259,7 @@ export default function MovieForm({
           </label>
           <input
             id="poster_url"
-            type="url"
+            type="text"
             inputMode="url"
             value={valores.poster_url}
             onChange={(evento) =>
@@ -266,7 +269,7 @@ export default function MovieForm({
             aria-describedby={
               errores.poster_url ? "error-poster_url" : undefined
             }
-            placeholder="https://ejemplo.com/poster.jpg"
+            placeholder="/posters/coco.jpeg o https://ejemplo.com/poster.jpg"
           />
           {errores.poster_url && (
             <p className="field-error" id="error-poster_url">

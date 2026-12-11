@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import MovieCard from "../components/MovieCard";
 import MovieForm from "../components/MovieForm";
 import PageMeta from "../components/PageMeta";
@@ -24,6 +24,7 @@ export default function AdminMoviesPage() {
   const [errorCarga, setErrorCarga] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [esError, setEsError] = useState(false);
+  const dialogoMensaje = useRef<HTMLDialogElement>(null);
 
   const actualizarCatalogo = useCallback(async () => {
     const catalogo = await cargarCatalogo();
@@ -40,6 +41,17 @@ export default function AdminMoviesPage() {
       })
       .finally(() => setCargando(false));
   }, [actualizarCatalogo]);
+
+  useEffect(() => {
+    if (mensaje && dialogoMensaje.current && !dialogoMensaje.current.open) {
+      dialogoMensaje.current.showModal();
+    }
+  }, [mensaje]);
+
+  function cerrarMensaje() {
+    dialogoMensaje.current?.close();
+    setMensaje("");
+  }
 
   function abrirFormulario(pelicula?: PeliculaConGenero) {
     setPeliculaEditada(pelicula);
@@ -111,16 +123,31 @@ export default function AdminMoviesPage() {
         )}
       </section>
 
-      {mensaje && (
-        <p
-          className={
-            esError ? "feedback feedback-error" : "feedback feedback-success"
-          }
-          role={esError ? "alert" : "status"}
-        >
-          {mensaje}
-        </p>
-      )}
+      <dialog
+        ref={dialogoMensaje}
+        className="feedback-modal"
+        aria-labelledby="mensaje-titulo"
+        aria-describedby="mensaje-descripcion"
+        onClose={() => setMensaje("")}
+      >
+        <div className="feedback-modal-content">
+          <p className={`feedback-modal-label ${esError ? "is-error" : ""}`}>
+            {esError ? "No se pudo completar" : "Acción completada"}
+          </p>
+          <h2 id="mensaje-titulo">
+            {esError ? "Revisa el resultado" : "Operación completada"}
+          </h2>
+          <p id="mensaje-descripcion">{mensaje}</p>
+          <button
+            className="button button-primary"
+            type="button"
+            onClick={cerrarMensaje}
+            autoFocus
+          >
+            Cerrar
+          </button>
+        </div>
+      </dialog>
 
       {mostrarFormulario && (
         <section

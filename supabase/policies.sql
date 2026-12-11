@@ -2,8 +2,8 @@
 alter table public.generos enable row level security;
 alter table public.peliculas enable row level security;
 
-revoke all on table public.generos from public, anon;
-revoke all on table public.peliculas from public, anon;
+revoke all on table public.generos from public, anon, authenticated;
+revoke all on table public.peliculas from public, anon, authenticated;
 grant usage on schema public to authenticated;
 grant select on table public.generos to authenticated;
 grant select, insert, update, delete on table public.peliculas to authenticated;
