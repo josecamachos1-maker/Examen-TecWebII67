@@ -10,7 +10,7 @@ Proyecto final de Tecnologías Web II (SIS-215), de José Ignacio Camacho Sánch
 
 ## Instalación y ejecución
 
-Abre PowerShell en la raíz del proyecto, la carpeta que contiene `package.json` y `vercel.json` (actualmente `trabajo`):
+Abre PowerShell en la raíz del proyecto `cinefilo`, donde están `package.json` y `vercel.json`:
 
 ```powershell
 npm ci
