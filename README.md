@@ -44,22 +44,19 @@ npm run preview
 La aplicación conserva las tablas y registros existentes. El esquema esperado es:
 
 - `generos`: `id` entero y `nombre` texto.
-- `peliculas`: `id` UUID, `titulo`, `anio`, `valoracion`, `genero_id` entero nullable, `sinopsis` y `poster_url` nullable. `genero_id` referencia `generos.id`.
+- `peliculas`: `id` entero autoincremental, `titulo`, `anio`, `valoracion`, `genero_id` entero nullable, `sinopsis` y `poster_url` nullable. `genero_id` referencia `generos.id`.
 
 En Supabase → SQL Editor, aplica [`supabase/policies.sql`](supabase/policies.sql). El script no elimina ni modifica filas; activa RLS y configura permisos de lectura para ambos roles, y escritura de películas solo para `admin`.
 
-En Supabase → Authentication → Users, crea dos cuentas con los correos y contraseñas que elijas. Luego, en SQL Editor, asigna los roles a sus correos:
+La migración [`supabase/migrations/20261211020000_peliculas_id_entero.sql`](supabase/migrations/20261211020000_peliculas_id_entero.sql) convierte el ID UUID anterior de `peliculas` a un entero autoincremental y conserva las filas. Ya está aplicada en el proyecto Supabase conectado; no la ejecutes de nuevo allí.
+
+En Supabase → Authentication → Users, crea las cuentas con los correos y contraseñas que elijas. La migración [`supabase/migrations/20261211030000_nuevos_usuarios_invitado.sql`](supabase/migrations/20261211030000_nuevos_usuarios_invitado.sql) asigna automáticamente `invitado` a cada cuenta nueva. Solo necesitas ejecutar una consulta para promover a alguien a administrador:
 
 ```sql
 update auth.users
 set raw_app_meta_data =
   coalesce(raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', 'admin')
 where email = '<correo-del-administrador>';
-
-update auth.users
-set raw_app_meta_data =
-  coalesce(raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', 'invitado')
-where email = '<correo-del-invitado>';
 ```
 
 La aplicación lee `app_metadata.role`, administrado desde el panel/servidor de Supabase. No usa `user_metadata`, que el usuario puede cambiar. Después de modificar un rol, cierra sesión y vuelve a entrar para recibir un JWT actualizado.
